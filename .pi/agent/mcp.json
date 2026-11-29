@@ -103,6 +103,10 @@
         "local"
       ],
       "description": "Zig standard library and builtin function docs (Markdown, low-token) served by your local Zig compiler via zig std."
+    },
+    "nuget-package-server": {
+      "command": "/home/azdanov/.local/share/mise/shims/nuget-package-server",
+      "description": "Real NuGet API surface for .NET projects, from inspected assemblies rather than model memory. Start with load_project(projectPath) (run dotnet restore first so project.assets.json exists), then list_project_packages, list_namespaces, search_types(query), search_members(query), get_type_definition(fullTypeName), get_xml_documentation(memberId). Several projects stay loaded, so pass projectPath when one is ambiguous. load_package(name, version, tfm, workingDirectory) restores into {workingDirectory}/tmp/, so point it at a scratch directory, not a repo."
     }
   }
 }
