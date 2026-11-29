@@ -1,7 +1,7 @@
---- https://github.com/p00f/clangd_extensions.nvim
+--- https://github.com/dchinmay2/clangd_extensions.nvim
 ---@type LazySpec
 return {
-  "p00f/clangd_extensions.nvim",
+  "dchinmay2/clangd_extensions.nvim",
   lazy = true,
   dependencies = {
     "AstroNvim/astrocore",
