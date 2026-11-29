@@ -45,11 +45,16 @@
         "--stdio",
         "--autoLoadProjects",
         "--telemetryLevel",
-        "off"
+        "off",
+        "--daemon-mode"
       ],
       "extensions": [
-        ".cs"
+        ".cs",
+        ".csx"
       ],
+      "env": {
+        "ROSLYN_LANGUAGE_SERVER_DAEMON_KEEPALIVE": "300"
+      },
       "skipDirectories": [
         "bin",
         "obj"

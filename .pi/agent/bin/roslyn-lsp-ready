@@ -18,15 +18,27 @@ the early pull is held here instead. Roslyn only completes initialization after
 loading a solution or project, so the hold is skipped in workspaces that
 contain neither.
 
+The proxy also answers workspace/configuration itself. Roslyn asks for its
+options as dotted `section.key` items (csharp|inlay_hints.csharp_enable_...,
+razor.format.attribute_indent_style, ...), and pi-lsp resolves a section with a
+single dictionary lookup that falls back to {}. Once a
+workspace/didChangeConfiguration notification also arrives, Roslyn's option
+reader rejects those object values and aborts the process with "The node must be
+of type 'JsonValue'", so the settings live here and unknown sections are
+answered as absent instead of as an empty object.
+
 All other traffic is proxied unchanged; extra argv is passed to the server.
 ROSLYN_LSP_READY_TIMEOUT (seconds, default 20) must stay below pi-lsp's request
-timeout, otherwise the pull fails instead of returning early.
+timeout, otherwise the pull fails instead of returning early. The server binary
+comes from PATH, or ROSLYN_LANGUAGE_SERVER, or the known install locations, so a
+shell without mise on PATH cannot strand a request until pi's timeout.
 """
 
 import contextlib
 import json
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 import threading
@@ -40,6 +52,57 @@ READY_TIMEOUT_S = float(os.environ.get("ROSLYN_LSP_READY_TIMEOUT", "20"))
 CHUNK_SIZE = 1 << 16
 DIAGNOSTIC_METHOD = "textDocument/diagnostic"
 READY_METHOD = "workspace/projectInitializationComplete"
+CONFIG_METHOD = "workspace/configuration"
+
+SERVER_NAME = "roslyn-language-server"
+# Only used when PATH misses the server: mise is what pi normally sees, mason is
+# what Neovim installs, and a stale copy must not mask a deliberate override.
+SERVER_FALLBACKS = (
+    "~/.local/share/mise/installs/dotnet-roslyn-language-server/latest/bin/roslyn-language-server",
+    "~/.local/share/nvim/mason/packages/roslyn/libexec/roslyn-language-server",
+)
+
+# Mirrors ~/.config/nvim/after/lsp/roslyn.lua one for one. Roslyn asks for each
+# option as a dotted `section.key` workspace/configuration item, so the sections
+# are flattened at import. Inlay hints, code lens and completion shape an editor;
+# keeping them equal means pi and Neovim analyse the same code the same way, and
+# background_analysis narrows analysis to open files, which is all pi ever opens.
+SETTINGS_SECTIONS: dict[str, dict[str, object]] = {
+    "csharp|inlay_hints": {
+        "csharp_enable_inlay_hints_for_implicit_object_creation": True,
+        "csharp_enable_inlay_hints_for_implicit_variable_types": True,
+        "csharp_enable_inlay_hints_for_lambda_parameter_types": True,
+        "csharp_enable_inlay_hints_for_types": True,
+        "dotnet_enable_inlay_hints_for_indexer_parameters": True,
+        "dotnet_enable_inlay_hints_for_literal_parameters": True,
+        "dotnet_enable_inlay_hints_for_object_creation_parameters": True,
+        "dotnet_enable_inlay_hints_for_other_parameters": True,
+        "dotnet_enable_inlay_hints_for_parameters": True,
+        "dotnet_suppress_inlay_hints_for_parameters_that_differ_only_by_suffix": True,
+        "dotnet_suppress_inlay_hints_for_parameters_that_match_argument_name": True,
+        "dotnet_suppress_inlay_hints_for_parameters_that_match_method_intent": True,
+    },
+    "csharp|code_lens": {
+        "dotnet_enable_references_code_lens": True,
+        "dotnet_enable_tests_code_lens": True,
+    },
+    "csharp|completion": {
+        "dotnet_provide_regex_completions": True,
+        "dotnet_show_completion_items_from_unimported_namespaces": True,
+        "dotnet_show_name_completion_suggestions": True,
+    },
+    "csharp|background_analysis": {
+        "dotnet_analyzer_diagnostics_scope": "openFiles",
+        "dotnet_compiler_diagnostics_scope": "openFiles",
+    },
+    "csharp|symbol_search": {"dotnet_search_reference_assemblies": True},
+    "csharp|formatting": {"dotnet_organize_imports_on_format": True},
+}
+SETTINGS: dict[str, object] = {
+    f"{section}.{key}": option
+    for section, options in SETTINGS_SECTIONS.items()
+    for key, option in options.items()
+}
 
 # Project files --autoLoadProjects can pick up, and directories that never hold
 # them. The scan is time- and entry-bounded; an undecided scan keeps deferring.
@@ -50,8 +113,21 @@ SCAN_ENTRY_CAP = 20_000
 
 JsonMessage: TypeAlias = dict[str, object]
 
+
+def server_command() -> list[str]:
+    """Locate the language server, preferring an explicit override over PATH."""
+    override = os.environ.get("ROSLYN_LANGUAGE_SERVER")
+    candidates = [override] if override else [shutil.which(SERVER_NAME)]
+    candidates.extend(str(pathlib.Path(path).expanduser()) for path in SERVER_FALLBACKS)
+    for candidate in candidates:
+        if candidate and os.access(candidate, os.X_OK):
+            return [candidate, *sys.argv[1:]]
+    msg = f"{SERVER_NAME} not found on PATH; install it or set ROSLYN_LANGUAGE_SERVER"
+    raise SystemExit(msg)
+
+
 child = subprocess.Popen(
-    ["roslyn-language-server", *sys.argv[1:]],
+    server_command(),
     stdin=subprocess.PIPE,
     stdout=subprocess.PIPE,
 )
@@ -226,9 +302,28 @@ def expire() -> None:
     mark_ready()
 
 
+def configuration_result(items: Sequence[object]) -> list[object]:
+    """Answer Roslyn's dotted section pulls, leaving unknown sections absent."""
+    answers = []
+    for item in items:
+        section = item.get("section") if isinstance(item, dict) else None
+        answers.append(SETTINGS.get(section) if isinstance(section, str) else None)
+    return answers
+
+
 def pump_server() -> None:
     """Proxy server traffic to the client and release holds once projects load."""
     for message in read_messages(child_stdout):
+        if message.get("method") == CONFIG_METHOD and "id" in message:
+            # Answered here and never forwarded, so the client cannot see the
+            # request and reply {} to sections Roslyn expects to be scalars.
+            params = message.get("params")
+            items = params.get("items", []) if isinstance(params, dict) else []
+            send(
+                {"jsonrpc": "2.0", "id": message["id"], "result": configuration_result(items)},
+                child_stdin,
+            )
+            continue
         send(message, sys.stdout.buffer)
         if message.get("method") == READY_METHOD:
             mark_ready()
