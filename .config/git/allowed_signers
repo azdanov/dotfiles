@@ -1,0 +1,14 @@
+# SSH signing keys trusted for git objects (gpg.format = ssh).
+#
+# Format, per ssh-keygen(1) "ALLOWED SIGNERS": principals, options, keytype,
+# base64 key. The principals field is only a label -- git matches on the key and
+# then prints the principal -- so the security comes from the key column alone.
+# namespaces="git" keeps these keys from being accepted for other ssh-keygen
+# uses such as file or email signing.
+#
+# This file, not ~/.ssh, is the registry that travels between machines: ~/.ssh
+# stays out of the dotfiles. When a machine starts signing with a new key, append
+# its line here (`ssh-keygen -lf ~/.ssh/id_ed25519.pub` shows the fingerprint to
+# confirm). Drop or `valid-before=` a line to retire a key; git then reports the
+# old commits as untrusted rather than invalid.
+anton@azdanov.dev namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFSuYo455U/KmNUlRbrVuiPHMeqwWehvsvSQvhOZU3q1

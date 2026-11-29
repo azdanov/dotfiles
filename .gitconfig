@@ -61,6 +61,13 @@ updateRefs = true          # Allow rebasing a stack of branches at the same time
 [gpg]
 format = ssh
 
+# Trust store for verification only. Signing worked all along; without this
+# git log --show-signature, verify-commit and %G die with "needs to be configured
+# and exist". The file lists public keys, one line per machine, and is versioned
+# because ~/.ssh is not.
+[gpg "ssh"]
+allowedSignersFile = ~/.config/git/allowed_signers
+
 [commit]
 gpgsign = true
 
