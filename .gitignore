@@ -105,6 +105,13 @@
 .config/JetBrains/
 .config/net.imput.helium/
 .config/autostart/mimeinfo.cache
+**/settings_backup.json
+
+# Generated app data and per-host settings; nothing here makes a useful dotfile.
+/.config/tutanota-desktop/
+/.config/zdb/
+/.config/mimeapps.list
+/.config/tool_state
 
 # VS Code: the profile dir holds 2400+ generated files; track only these three.
 /.config/Code/*
@@ -138,6 +145,20 @@
 /.vscode/
 /.vscode-shared/
 
+# Dart/Flutter and other toolchain trees, ~35k untracked paths between them.
+/.pub-cache/
+/.dartServer/
+/.dart-tool/
+/.fvm/
+/fvm/
+/.zig-cache/
+/.gemini/
+/.lldb/
+/.renderdoc/
+/.sigstore/
+/.sonar/
+/.tflint.d/
+
 # Machine-local state
 .bash_history
 .zsh_history
@@ -146,3 +167,28 @@
 .steampath
 .steampid
 *.bak
+
+# Home content and multi-GB app state. The leading / keeps these at the work-tree
+# root ($HOME); this file doubles as core.excludesFile, so unanchored patterns
+# would hide the same names inside every dev repo.
+/Projects/
+/Downloads/
+/Documents/
+/Pictures/
+/Music/
+/Videos/
+/Desktop/
+/Courses/
+/Sync/
+
+# Editor and OS droppings. Mostly no-ops on this box, cheap insurance elsewhere.
+*~
+*.swp
+*.swo
+.DS_Store
+._*
+Thumbs.db
+.fuse_hidden*
+.nfs*
+.directory
+.Trash-*
