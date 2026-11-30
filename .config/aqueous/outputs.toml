@@ -79,7 +79,7 @@ name = "eDP-1"
 mode = "1920x1200@60.003"
 scale = 1.25
 position = [0, 0]
-enabled = false
+enabled = true
 
 [[output]]
 name = "DP-1"
