@@ -15,20 +15,21 @@
 # New configurations should place [display], physical [[output]] fields, and
 # display profiles in ~/.config/aqueous/outputs.toml. Per-output `layout`
 # mappings remain valid here and in layout.toml.
-[display]
-# Apply [[output]] display fields when Aqueous starts and when this file reloads.
-apply_on_start = true
-apply_on_reload = true
-
-# If a normal output transaction is rejected, try this named profile. Empty
-# means no fallback. Profile blocks are demonstrated below.
-fallback_profile = ""
-
-# Compatibility fields retained from the former output daemon. They parse but
-# currently do not affect matching or rollback behavior; EDID/name matching is
-# selected directly by each [[output]] block.
-identify_by = "edid"
-rollback_seconds = 0
+# Physical display policy lives in ~/.config/aqueous/outputs.toml. Once that
+# file declares an output it takes precedence for these keys, so they stay
+# commented here and the two files do not both claim the same policy.
+# identify_by and rollback_seconds are retained compatibility fields which
+# parse but do not affect matching or rollback; their defaults ("edid", 0)
+# match what used to be written here.
+#
+# [display]
+# # Apply [[output]] display fields when Aqueous starts and when this file reloads.
+# apply_on_start = true
+# apply_on_reload = true
+#
+# # If a normal output transaction is rejected, try this named profile. Empty
+# # means no fallback. Profile blocks are demonstrated below.
+# fallback_profile = ""
 
 # Repeat [[output]] for each monitor. `name` accepts connector-name globs.
 # `edid` may be used instead of name and has the form `sha256:<hex digest>` of
@@ -48,7 +49,7 @@ rollback_seconds = 0
 # scale = 1.0
 # transform = "normal"
 # position = [0, 0]
-# adaptive_sync = true
+# adaptive_sync = true # VRR; off by default, does not inherit hardware state
 # hdr = true # HDR10 profile: 10-bit BT.2020 with PQ; capable DRM outputs only
 # hdr_level = "auto" # mastering peak preset: 100, 400, 600, 1000 cd/m², or "auto" from EDID (default 1000)
 # sdr_white_level = 200 # SDR diffuse white on the HDR output in cd/m² (80–1000, default 200)
@@ -153,7 +154,7 @@ rollback_seconds = 0
 # raise_on_focus_delay_ms = 0
 # pointer_acceleration = false
 # pointer_acceleration_factor = 0.0
-# num_lock_state = true  # default: false; input.toml can override with true or false
+# num_lock_state = true  # default: true; input.toml can override with true or false
 # repeat_rate = 40       # characters per second; 0 disables repeat
 # repeat_delay = 400     # milliseconds before repeating begins
 # xkb_layout = "us"
@@ -179,11 +180,22 @@ rollback_seconds = 0
 # across AMD and NVIDIA KMS drivers; rules select individual windows below.
 [render]
 overlay_planes = false
-# Experimental DRM hardware color conversion: "auto" (default) or "off".
-# "auto" disables this on NVIDIA and tries supported pipelines on other GPUs.
-# Startup-only: restart Aqueous after changing this. An explicit
+# Experimental DRM hardware color conversion: "auto" (default), "on" or "off".
+# Opt-in rollout: while physical validation is in progress, "auto" behaves
+# like "off" on every GPU. Only "on" enables the base hardware pipeline on
+# AMD and NVIDIA, with renderer fallback whenever it cannot express the
+# transform. Startup-only: restart Aqueous after changing this. An explicit
 # AQUEOUS_DRM_COLOR_PIPELINE environment variable overrides this setting.
 color_pipeline = "auto"
+
+# Diagnostic flip/fence trace (default off). When true, wlroots logs slow
+# page-flips (commit->completion latency and whether the client's explicit-sync
+# in-fence was already signaled at commit), per-commit wait/release fence points,
+# buffer-release signals, color-pipeline root changes, and HDR image-description
+# commits. Useful for diagnosing presentation stalls; verbose (roughly a line per
+# frame). Startup-only: restart Aqueous after changing this. An explicit
+# AQUEOUS_TRACE_FLIP environment variable overrides this setting.
+trace_flip = false
 
 # -----------------------------------------------------------------------------
 # Per-workspace layout overrides. Each [[workspace]] block forces one workspace
@@ -233,6 +245,7 @@ contrast = 1.0 # backdrop contrast, 0.0–2.0; 1.0 is neutral
 brightness = 1.0 # backdrop brightness, 0.0–2.0; 1.0 is neutral
 vibrancy = 0.0 # saturation boost, 0.0–1.0
 vibrancy_darkness = 0.0 # vibrancy applied to dark colors, 0.0–1.0
+max_luminance = 0.0 # backdrop luminance ceiling in cd/m²; 0.0 disables
 
 # Default window-content opacity (requires Aqueous with opacity support).
 # Per-window overrides live in rules.toml as `opacity = 0.85`.
@@ -304,6 +317,13 @@ close_focused = "Super+Q" # default
 toggle_overview = "Super+W" # default; active-workspace window overview
 cycle_focus = ["Super+Tab", "Alt+Tab"] # animated cycling within this workspace
 cycle_focus_reverse = ["Super+Shift+Tab", "Alt+Shift+Tab"]
+# Upstream now defaults Super+Tab to the global switcher instead, which walks
+# every workspace and output. Both paths stay reachable while a client grabs
+# the keyboard; minimized windows remain in the cycle ring and are restored
+# when cycled onto. Uncomment to switch, and empty the two bindings above.
+# window_switcher_next     = ["Super+Tab", "Alt+Tab"]
+# window_switcher_previous = ["Super+Shift+Tab", "Alt+Shift+Tab"]
+# window_switcher_dismiss  = [] # releasing the initiating modifier also closes it
 lock_screen = "Super+Ctrl+L" # default; runs [actions].lock_screen
 
 # --- Directional focus (scrolling: left/right columns, up/down column members) ---
@@ -426,8 +446,9 @@ rotate_output_clockwise = "Super+Ctrl+R" # rotate the output beneath the mouse b
 # --- Window state ops (Phase B1e) ---
 # Fullscreen / Maximize / Floating / Minimize. Each toggle remembers the prior
 # state so a second press round-trips. Only ONE
-# fullscreen window per output is allowed (toggling another auto-restores
-# the prior). Minimized windows are excluded from layout + focus cycle.
+# fullscreen window per workspace is allowed (toggling another on the same
+# workspace auto-restores the prior; other workspaces keep their own).
+# Minimized windows are excluded from layout + focus cycle.
 toggle_fullscreen = "Super+Shift+F" # default
 toggle_maximize = "Super+Shift+M" # default
 toggle_floating = "Super+Shift+Space" # default

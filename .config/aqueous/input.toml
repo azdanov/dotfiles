@@ -56,10 +56,12 @@ xkb_options = "caps:escape" # e.g. "caps:escape,grp:alt_shift_toggle"
 repeat_rate = 45
 repeat_delay = 270
 
-# Initial Num Lock state for physical keyboards (default: false). An explicit
-# true or false overrides wm.toml. Changes also apply to connected keyboards
-# on reload; leaving the configured value unchanged preserves manual toggles.
-# num_lock_state = true
+# Initial Num Lock state for physical keyboards. Aqueous changed this default
+# to true, so it is pinned explicitly here to keep the behavior stable across
+# updates. Set false for Num Lock off at startup. An explicit value overrides
+# wm.toml. Changes also apply to connected keyboards on reload; leaving the
+# configured value unchanged preserves manual toggles.
+num_lock_state = true
 
 # Optional when selecting this sidecar from wm.toml:
 # path = "~/.config/aqueous/input.toml"

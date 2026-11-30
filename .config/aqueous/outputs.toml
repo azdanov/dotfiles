@@ -7,12 +7,17 @@
 # from wm.toml. Omitted settings continue to inherit from wm.toml, so copying
 # this template without uncommenting anything does not change current behavior.
 # Profiles alone also do not activate outputs.toml precedence.
+#
+# This file now owns the display policy: the matching [display] keys are
+# commented out in wm.toml so nothing is declared twice. The values below match
+# Aqueous's compiled defaults, so writing them here changes nothing by itself.
 # =============================================================================
-
-# [display]
-# apply_on_start = true
-# apply_on_reload = true
-# fallback_profile = ""
+[display]
+# Apply the [[output]] declarations below when Aqueous starts and on reload.
+apply_on_start = true
+apply_on_reload = true
+# Named profile to try after a rejected output transaction. Empty = no fallback.
+fallback_profile = ""
 
 # Repeat [[output]] for each monitor. Later matching entries override earlier
 # entries. `name` accepts connector globs; `edid` accepts the sha256 identity
@@ -25,6 +30,7 @@
 # scale = 1.0
 # transform = "normal"
 # position = [0, 0]
+# Adaptive sync is off by default; set true to enable VRR on this output.
 # adaptive_sync = true
 # Restrict enabled adaptive sync to a visible fullscreen app on this monitor's
 # active workspace. Default false; requires adaptive_sync = true. Focus on a
@@ -47,6 +53,14 @@
 # auto_hdr_boost = 0.5
 # primary = true
 
+# Screen mirroring: `mirror_of` names an exact SDR source connector on the same
+# GPU/backend. Self references and chains are rejected, both outputs must use
+# normal orientation, and the destination runs at a fixed refresh. Mirroring
+# temporarily disables source direct scanout, overlay promotion and hardware
+# cursors. An empty string clears an inherited mirror; omitting the key inherits
+# policy from wm.toml. See docs/screen-mirroring.md.
+# mirror_of = ""
+
 # [[display.profile]]
 # name = "docked"
 #
@@ -65,7 +79,7 @@ name = "eDP-1"
 mode = "1920x1200@60.003"
 scale = 1.25
 position = [0, 0]
-enabled = true
+enabled = false
 
 [[output]]
 name = "DP-1"
@@ -73,3 +87,14 @@ mode = "3440x1440@179.989"
 scale = 1.0
 position = [0, 0]
 enabled = true
+# Marks the target for `output = "primary"` window rules and for actions on
+# empty outputs. This file is shared with the laptop, where the same monitor
+# appears on the dock, so the external panel wins there too. When undocked
+# there is no usable primary and those rules fall back to normal admission.
+primary = true
+# This panel is VRR-capable. adaptive_sync is off by default and does not
+# inherit the hardware state, so it stays off until set here or in wm.toml.
+# Pair it with fullscreen_only_adaptive_sync to limit VRR to a visible
+# fullscreen app on this output.
+# adaptive_sync = true
+# fullscreen_only_adaptive_sync = true

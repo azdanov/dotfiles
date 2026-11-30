@@ -30,7 +30,9 @@ gaps_inner = 8 # integer >= 0
 # -----------------------------------------------------------------------------
 # Rule fields
 # -----------------------------------------------------------------------------
-# To open an application with the Super+Ctrl+F scrolling preset enabled:
+# To open an application with the scrolling full-width preset enabled
+# (`toggle_scrolling_full_width`; Super+Ctrl+F in this wm.toml, Super+Shift+Z
+# upstream):
 # [[window]]
 # app_id = "firefox"
 # scrolling_full_width = true
@@ -64,8 +66,8 @@ gaps_inner = 8 # integer >= 0
 #   app_id, class, title
 #   content_type    none | photo | video | game; matches the wp_content_type_v1
 #                   state committed by the client. Rules with this matcher only
-#                   apply blur, opacity, hdr_expand, buffer_scale_policy, and
-#                   overlay_plane -
+#                   apply blur, opacity, hdr_expand, buffer_scale_policy,
+#                   scale_filter, overlay_plane, and keep_render -
 #                   layout and placement edits are ignored because the content
 #                   type commonly arrives long after map and must never move an
 #                   arranged window.
@@ -76,8 +78,12 @@ gaps_inner = 8 # integer >= 0
 #                   game-mode | game_mode | composable
 #                   omitted: preserve the workspace layout; Game Mode requires
 #                   an explicit layout = "game-mode"
-#   output          exact enabled connector name from `aqueousctl outputs`;
-#                   without workspace, uses that output's active workspace
+#   output          exact enabled connector name from `aqueousctl outputs`, or
+#                   the reserved name "primary" to follow the output marked
+#                   primary = true in the display configuration; without
+#                   workspace, uses that output's active workspace. An
+#                   unconfigured or unusable primary falls back to normal
+#                   admission placement like a missing connector name
 #   workspace       1-based workspace number; without output, uses the normal
 #                   admission output
 #   floating        true/false; enables floating placement independently of
@@ -147,6 +153,14 @@ gaps_inner = 8 # integer >= 0
 #   overlay_plane   off | prefer; request zero-copy DRM overlay promotion when
 #                   [render].overlay_planes is enabled. Aqueous tests one
 #                   deterministic candidate per output and composes on rejection.
+#   keep_render     true/false; keep frame callbacks flowing while the window
+#                   is hidden (~60 Hz global timer) and never send the
+#                   suspended state. Managed scope only; rejected in
+#                   override_redirect rules. Callbacks only - the window stays
+#                   invisible. Kept clients render continuously, including
+#                   while locked or outputs are off, which costs GPU/battery;
+#                   scope the matcher narrowly. Hidden FIFO clients remain
+#                   capped at 40 Hz.
 #
 # Stateful rule properties have lifecycle ownership. A manual workspace/output
 # move, fullscreen toggle, or floating toggle overrides that property until a
@@ -218,6 +232,20 @@ gaps_inner = 8 # integer >= 0
 # opacity = 1.0
 # hdr_expand = true
 # overlay_plane = "prefer"
+
+# -----------------------------------------------------------------------------
+# Keep a game rendering while hidden
+# -----------------------------------------------------------------------------
+# keep_render keeps frame callbacks flowing at ~60 Hz while the window is
+# hidden and never sends the suspended state. The window stays invisible;
+# only the root surface receives callbacks. Hidden FIFO clients remain capped
+# at 40 Hz. WARNING: kept clients render continuously by design, including
+# while locked or with all outputs off - this costs GPU power and battery.
+# Scope the matcher narrowly (e.g. one specific Steam app id).
+#
+# [[window]]
+# app_id = "steam_app_*" # or class = "..." for Xwayland
+# keep_render = true
 
 # -----------------------------------------------------------------------------
 # Layer-shell blur examples
@@ -445,6 +473,47 @@ stack_layer = "above"
 title = "Extension: (Bitwarden Password Manager)*"
 floating = true
 placement_policy = "center"
+
+# -----------------------------------------------------------------------------
+# Steam client windows (the updater window has an empty class)
+# -----------------------------------------------------------------------------
+[[window]]
+class = ""
+title = "Steam"
+floating = true
+
+[[window]]
+class = "steam"
+title = "Special Offers"
+floating = true
+
+[[window]]
+class = "steam"
+title = "Friends List"
+floating = true
+
+# -----------------------------------------------------------------------------
+# Steam games (Xwayland Proton reports the WM class steam_app_<appid>; native
+# Wayland Proton with PROTON_ENABLE_WAYLAND=1 reports the same identity as
+# app_id, so the second block mirrors the first)
+# -----------------------------------------------------------------------------
+# Every game effect belongs in these blocks: rules are first-match-wins and a
+# matching block claims the whole window, so the content_type = "game" rule
+# below never reaches a steam_app_* window. `output = "primary"` follows
+# whichever output is marked primary = true in the display configuration, so
+# the same file works on the PC and on the docked laptop; with no usable
+# primary it falls back to normal admission placement instead of failing.
+# Secondary windows of a running game share its class, so they are fullscreen
+# too; put a narrower rule above these blocks to exempt one.
+[[window]]
+class = "steam_app_*"
+output = "primary"
+fullscreen = true
+
+[[window]]
+app_id = "steam_app_*"
+output = "primary"
+fullscreen = true
 
 # -----------------------------------------------------------------------------
 # Global integer-ceil opt-outs for fullscreen media. First-match-wins: keep
