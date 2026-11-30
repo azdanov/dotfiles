@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Cursor Clip Daemon
+Comment=Record clipboard history for the Cursor Clip overlay
+Exec=/usr/bin/cursor-clip-daemon
+Icon=io.github.sirulex.cursor-clip
+Terminal=false
+X-GNOME-Autostart-enabled=true

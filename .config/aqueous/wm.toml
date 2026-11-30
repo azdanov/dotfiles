@@ -508,7 +508,7 @@ untrap_pointer = "Super+grave" # default; reserved for pointer untrap
 # Region capture through grabit's annotator (-e); the default action copies it.
 "Ctrl+Shift+Print" = "spawn:grabit -e"
 "Super+B" = "spawn:firefox-developer-edition"
-"Super+V" = "spawn:pearlctl clipboard toggle"
+"Super+V" = "spawn:cursor-clip-toggle" # Cursor Clip overlay; Pearl's clipboard UI is removed from the bar.
 "XF86AudioRaiseVolume" = "spawn:wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
 "XF86AudioLowerVolume" = "spawn:wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
 "XF86AudioMute" = "spawn:wpctl set-mute   @DEFAULT_AUDIO_SINK@ toggle"

@@ -1,0 +1,9 @@
+show_trash = true
+show_pin = true
+persistence_enabled = true
+instant_paste = true
+type_instead_of_paste = true
+width = 600
+height = 600
+position = "center"
+margin = 5
