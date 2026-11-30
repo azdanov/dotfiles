@@ -343,7 +343,11 @@
       "skipDirectories": [
         ".zig-cache",
         "zig-out"
-      ]
+      ],
+      "initialization": {
+        "warn_style": true,
+        "highlight_global_var_declarations": true
+      }
     }
   },
   "timeout": 30000
