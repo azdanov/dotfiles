@@ -50,7 +50,9 @@
       ],
       "extensions": [
         ".cs",
-        ".csx"
+        ".csx",
+        ".razor",
+        ".cshtml"
       ],
       "env": {
         "ROSLYN_LANGUAGE_SERVER_DAEMON_KEEPALIVE": "300"
