@@ -6,6 +6,7 @@
       "apiKey": "strata-local",
       "baseUrl": "http://192.168.50.34:8080/v1",
       "compat": {
+        "maxTokensField": "max_tokens",
         "supportsDeveloperRole": false,
         "supportsReasoningEffort": true,
         "thinkingFormat": "openai"

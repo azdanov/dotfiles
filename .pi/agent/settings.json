@@ -2,8 +2,14 @@
   "$schema": "https://pi.dev/schemas/settings.schema.json",
   "compaction": {
     "enabled": true,
-    "keepRecentTokens": 4000,
-    "reserveTokens": 127144
+    "keepRecentTokens": 20000,
+    "modelOverrides": {
+      "strata/qwen3.8-flash-next-iq3_s": {
+        "keepRecentTokens": 4000,
+        "reserveTokens": 127144
+      }
+    },
+    "reserveTokens": 16384
   },
   "defaultModel": "qwen3.8-flash-next-iq3_s",
   "defaultProjectTrust": "always",
