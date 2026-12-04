@@ -147,9 +147,13 @@
 # Output navigation still moves the pointer when this is disabled.
 # mouse_follows_focus = false
 # focus_new_windows = false
-# Super+H/L past the last window continue into the previous/next workspace,
-# wrapping between the last workspace and workspace 1.
-# focus_crosses_workspaces = true
+# What directional focus does past the last window: "workspace" (Super+H/L
+# continue into the previous/next workspace, wrapping between the last
+# workspace and workspace 1), "stop", "cycle" (wrap within the workspace
+# in the scrolling layout), or "output" (cross into the adjacent output's
+# active workspace). The former focus_crosses_workspaces boolean is removed
+# and now only logs a warning.
+# focus_at_boundary = "workspace"
 # raise_on_focus = true
 # raise_on_focus_delay_ms = 0
 # pointer_acceleration = false
@@ -160,6 +164,17 @@
 # xkb_layout = "us"
 # xkb_variant = ""
 # xkb_options = ""
+#
+# Shake-to-find cursor lives in input.toml; these are accepted here as overrides:
+# cursor_shake_grow = true
+# cursor_shake_max_scale = 2.5
+# cursor_shake_sensitivity = 1.0
+
+# Touchpad policy and gesture bindings are stored in input.toml by default,
+# which ships with the built-in touchpad defaults (natural scrolling,
+# tap-to-click, disable-while-typing, clickfinger clicks, two-finger scrolling)
+# and the default workspace/menu gestures. The sections below are accepted
+# here as overrides; input.toml takes precedence when both declare a key.
 #
 # [input.touchpad]
 # accel_profile = "adaptive"
@@ -179,6 +194,10 @@
 # DRM overlay-plane promotion is opt-in and startup-only. It is backend-neutral
 # across AMD and NVIDIA KMS drivers; rules select individual windows below.
 [render]
+# Enabled together with hdr = true in outputs.toml for the physical
+# scanout/color-pipeline acceptance pass. Both keys below are startup-only: a
+# config reload keeps the running mode, so restart the session to apply them.
+# Warning: overlay_planes is experimental.
 overlay_planes = false
 # Experimental DRM hardware color conversion: "auto" (default), "on" or "off".
 # Opt-in rollout: while physical validation is in progress, "auto" behaves
@@ -186,7 +205,7 @@ overlay_planes = false
 # AMD and NVIDIA, with renderer fallback whenever it cannot express the
 # transform. Startup-only: restart Aqueous after changing this. An explicit
 # AQUEOUS_DRM_COLOR_PIPELINE environment variable overrides this setting.
-color_pipeline = "auto"
+color_pipeline = "on"
 
 # Diagnostic flip/fence trace (default off). When true, wlroots logs slow
 # page-flips (commit->completion latency and whether the client's explicit-sync
@@ -195,6 +214,10 @@ color_pipeline = "auto"
 # commits. Useful for diagnosing presentation stalls; verbose (roughly a line per
 # frame). Startup-only: restart Aqueous after changing this. An explicit
 # AQUEOUS_TRACE_FLIP environment variable overrides this setting.
+# Enabled for the Warframe pass: the pipeline-root-change and HDR
+# image-description lines are the only in-band evidence that a color pipeline was
+# committed rather than merely discovered, and hardware conversion is rejected
+# while a visible hardware cursor is present. Set back to false when finished.
 trace_flip = false
 
 # -----------------------------------------------------------------------------

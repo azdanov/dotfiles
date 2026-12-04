@@ -11,14 +11,19 @@
 #   5. /etc/xdg/aqueous/input.toml
 #
 # This file overlays [input] settings from wm.toml and is hot-reloaded. Device
-# options are nullable overrides: omit a key to retain the libinput default.
+# options are nullable overrides: omit a touchpad key to retain the built-in
+# v1.4.0 touchpad defaults (natural scrolling, tap-to-click, disable-while-typing,
+# clickfinger clicks, two-finger scrolling); other devices keep the libinput
+# default.
 # The legacy pointer scalar settings below are best defined in only one file:
 # their default values cannot clear non-default values inherited from wm.toml.
 # Keyboard repeat and Num Lock track explicit presence and can override any wm.toml
 # value, including by restoring the documented defaults.
 
 # Gesture bindings may live here or in wm.toml. When the same gesture appears
-# in both files, the binding in this input sidecar takes precedence.
+# in both files, the binding in this input sidecar takes precedence. The three
+# bindings below are also the built-in v1.4.0 defaults; set an empty string
+# (e.g. swipe_3_left = "") to unbind a gesture and forward it to clients.
 [gestures]
 swipe_3_left = "builtin:focus_workspace_down"
 swipe_3_right = "builtin:focus_workspace_up"
@@ -32,9 +37,21 @@ focus_follows_mouse = false
 # Output navigation still moves the pointer when this is disabled.
 mouse_follows_focus = false
 focus_new_windows = true
-# Moving focus left/right past the last window continues into the previous/next
-# workspace, wrapping between the last workspace and workspace 1.
-focus_crosses_workspaces = false
+# What directional focus does past the last window in a direction. Replaces the
+# removed focus_crosses_workspaces boolean, which v1.4.0 ignores with a warning
+# (the old false maps to "stop", the old true to "workspace"):
+#   "workspace" - left/right continue into the previous/next workspace, wrapping
+#                 between the last workspace and workspace 1.
+#   "stop"      - focus stays on the current window at the boundary.
+#   "cycle"     - wrap within the workspace in the scrolling layout (columns
+#                 left/right, column members up/down) and other composable
+#                 scrolling regions; the viewport pans to reveal the wrap. Other
+#                 layouts stop.
+#   "output"    - cross to the nearest window on the entry edge of the adjacent
+#                 output's active workspace, in all four directions; can pass
+#                 through empty outputs and stops at the physical edge.
+# Directional focus also skips minimized windows and focus = false rules.
+focus_at_boundary = "stop"
 # Focus and raising are independent. A nonzero delay is especially useful with
 # focus_follows_mouse, where briefly crossing a window should not restack it.
 raise_on_focus = true
@@ -62,6 +79,16 @@ repeat_delay = 270
 # wm.toml. Changes also apply to connected keyboards on reload; leaving the
 # configured value unchanged preserves manual toggles.
 num_lock_state = true
+
+# Shake-to-grow cursor (KDE-style "shake to find"): shaking the pointer back and
+# forth continuously for about 1.5 seconds temporarily enlarges the cursor
+# sprite, which shrinks back when motion settles. Growth is purely visual and
+# never affects pointer position, focus, or client-visible geometry; each output
+# additionally caps it at its hardware cursor plane limits. The focus point is
+# preserved. Pinned explicitly so an upstream default change cannot alter this.
+cursor_shake_grow = true
+cursor_shake_max_scale = 2.5 # 1.0 through 5.0
+cursor_shake_sensitivity = 1.0 # 0.25 through 4.0; higher grows sooner
 
 # Optional when selecting this sidecar from wm.toml:
 # path = "~/.config/aqueous/input.toml"
