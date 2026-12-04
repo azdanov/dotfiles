@@ -17,7 +17,9 @@
 apply_on_start = true
 apply_on_reload = true
 # Named profile to try after a rejected output transaction. Empty = no fallback.
-fallback_profile = ""
+# "laptop" (defined at the bottom) is the known-good state to land in when a
+# docked transaction is rejected, e.g. the ultrawide's 180 Hz + HDR/DSC case.
+fallback_profile = "laptop"
 
 # Repeat [[output]] for each monitor. Later matching entries override earlier
 # entries. `name` accepts connector globs; `edid` accepts the sha256 identity
@@ -75,10 +77,17 @@ fallback_profile = ""
 # position = [0, 0]
 
 [[output]]
-name = "eDP-1"
+# Identity hash of make/model/serial, reported as `edid_sha256` by
+# `aqueousctl outputs --json`. While `edid` is set, `name` is ignored, so the
+# built-in panel is matched by the physical display rather than the connector.
+edid = "sha256:e539113c53c49c56221fbd0e9df536a9d48b00d6006777b3e74dec99a32adc8d"
 mode = "1920x1200@60.003"
 scale = 1.25
-position = [0, 0]
+# Deliberately unpositioned. An explicit [0, 0] here would overlap the docked
+# ultrawide's explicit [0, 0], and configured positions are honored verbatim
+# (only unconfigured outputs get automatic placement). Aqueous appends this
+# panel in a non-overlapping horizontal row when the dock is connected, and on
+# machines without a built-in panel the whole block is inert.
 enabled = true
 
 [[output]]
@@ -115,3 +124,25 @@ sdr_white_level = 200
 # overrides per window. Expansion stays in the shader, not the plane pipeline.
 auto_hdr = true
 auto_hdr_boost = 0.5
+
+# -----------------------------------------------------------------------------
+# Display profiles
+# -----------------------------------------------------------------------------
+# Inert until activated through the output service (Pearl's display UI); the
+# automatic path is fallback_profile in [display] above. Members accept the same
+# fields as [[output]] and inherit the matching top-level declaration for
+# omitted fields, so folding only the primary flag is enough here.
+# [[display.profile]] must stay below every top-level [[output]] block.
+[[display.profile]]
+name = "laptop"
+
+[[display.profile.output]]
+edid = "sha256:e539113c53c49c56221fbd0e9df536a9d48b00d6006777b3e74dec99a32adc8d"
+enabled = true
+# Rules using `output = "primary"` (the Steam blocks in rules.toml) otherwise
+# fall back to normal admission placement whenever the laptop runs undocked.
+primary = true
+
+[[display.profile.output]]
+edid = "sha256:5dacba6ceba1427b181e90d6c2d7679f25bfb93a9d9a6b50a6d02cabd19c4eeb"
+primary = false

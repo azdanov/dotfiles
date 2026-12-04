@@ -540,6 +540,13 @@ untrap_pointer = "Super+grave" # default; reserved for pointer untrap
 "XF86AudioMicMute" = "spawn:wpctl set-mute   @DEFAULT_AUDIO_SOURCE@ toggle"
 "XF86MonBrightnessUp" = "spawn:brightnessctl set +5%"
 "XF86MonBrightnessDown" = "spawn:brightnessctl set 5%-"
+# ThinkPad keyboard backlight: a separate leds-class device (tpacpi::kbd_backlight,
+# 0-2), not the amdgpu_bl1 backlight, hence the explicit -d selector. Sysfs is
+# root-only here; brightnessctl reaches it over the D-Bus system bus, same as the
+# monitor keys. Use the postfix step form -- a leading "-1" is parsed as a flag
+# and the command then exits without changing anything.
+"XF86KbdBrightnessUp" = "spawn:brightnessctl -d tpacpi::kbd_backlight set 1+"
+"XF86KbdBrightnessDown" = "spawn:brightnessctl -d tpacpi::kbd_backlight set 1-"
 "XF86AudioPlay" = "spawn:playerctl play-pause"
 "XF86AudioNext" = "spawn:playerctl next"
 "XF86AudioPrev" = "spawn:playerctl previous"
