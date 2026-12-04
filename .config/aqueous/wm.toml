@@ -197,7 +197,9 @@
 # Enabled together with hdr = true in outputs.toml for the physical
 # scanout/color-pipeline acceptance pass. Both keys below are startup-only: a
 # config reload keeps the running mode, so restart the session to apply them.
-# Warning: overlay_planes is experimental.
+# Warning: overlay_planes is experimental. With HDR10 at 180 Hz it fails the
+# startup prepare and retains the 59.973 fallback; a later session reload applies
+# HDR correctly. Keep it false when HDR must survive a cold start.
 overlay_planes = false
 # Experimental DRM hardware color conversion: "auto" (default), "on" or "off".
 # Opt-in rollout: while physical validation is in progress, "auto" behaves

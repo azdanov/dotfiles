@@ -36,7 +36,7 @@ fallback_profile = ""
 # active workspace. Default false; requires adaptive_sync = true. Focus on a
 # different monitor does not disable it. Off during overview or session lock.
 # fullscreen_only_adaptive_sync = true
-# hdr = false
+# hdr = true
 # HDR peak-luminance preset used for the HDR10 mastering metadata: 100, 400,
 # 600, or 1000 (cd/m²). "auto" picks the preset nearest the display's EDID
 # desired-content peak luminance (falling back to 1000 when unknown).
@@ -82,7 +82,12 @@ position = [0, 0]
 enabled = true
 
 [[output]]
-name = "DP-1"
+# Identity hash of make/model/serial, reported as `edid_sha256` by
+# `aqueousctl outputs --json`. While `edid` is set, `name` is ignored.
+edid = "sha256:5dacba6ceba1427b181e90d6c2d7679f25bfb93a9d9a6b50a6d02cabd19c4eeb"
+# Highest advertised mode. 8-bit SDR fits HBR3 uncompressed; 10-bit HDR uses
+# DSC and may retrain the link down to HBR2 (verified 2026-12-04). See
+# ~/.config/aqueous/TESTING.md.
 mode = "3440x1440@179.989"
 scale = 1.0
 position = [0, 0]
@@ -98,3 +103,15 @@ primary = true
 # fullscreen app on this output.
 # adaptive_sync = true
 # fullscreen_only_adaptive_sync = true
+# HDR10: the EDID (Dell AW3425DWM) advertises BT.2020 RGB, ST 2084, 10-bit and
+# DSC. desired-content peak is 445.755 cd/m², so "auto" selects the 400 preset
+# (DisplayHDR 400). 180 Hz works with DSC; 143.975 is the uncompressed fallback.
+# Keep color_pipeline = "on" in wm.toml [render].
+hdr = true
+hdr_level = "auto"
+sdr_white_level = 200
+# Auto HDR: expand SDR highlights toward the 400 cd/m² peak. Fullscreen and
+# content_type = "game" windows are the default scope; hdr_expand in rules.toml
+# overrides per window. Expansion stays in the shader, not the plane pipeline.
+auto_hdr = true
+auto_hdr_boost = 0.5
