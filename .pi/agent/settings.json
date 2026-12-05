@@ -4,6 +4,10 @@
     "enabled": true,
     "keepRecentTokens": 20000,
     "modelOverrides": {
+      "strata/qwen4-35b-a3b-balanced": {
+        "keepRecentTokens": 4000,
+        "reserveTokens": 127144
+      },
       "strata/qwen3.8-flash-next-iq3_s": {
         "keepRecentTokens": 4000,
         "reserveTokens": 127144
@@ -11,18 +15,19 @@
     },
     "reserveTokens": 16384
   },
-  "defaultModel": "qwen3.8-flash-next-iq3_s",
+  "defaultModel": "qwen4-35b-a3b-balanced",
   "defaultProjectTrust": "always",
   "defaultProvider": "strata",
-  "defaultThinkingLevel": "medium",
+  "defaultThinkingLevel": "xhigh",
   "enabledModels": [
+    "strata/qwen4-35b-a3b-balanced",
     "strata/qwen3.8-flash-next-iq3_s",
     "qwen-token-plan-individual/qwen4-max",
     "qwen-token-plan-individual/deepseek-v4.1-flash-1017",
     "qwen-token-plan-individual/qwen3.8-flash"
   ],
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:@narumitw/pi-lsp\",\"scope\":\"user\"}": "0.49.13",
+    "{\"source\":\"npm:@narumitw/pi-lsp\",\"scope\":\"user\"}": "0.49.14",
     "{\"source\":\"npm:@aliou/pi-processes\",\"scope\":\"user\"}": "0.14.0"
   },
   "extensions": [
@@ -31,7 +36,8 @@
   "hideThinkingBlock": false,
   "lastChangelogVersion": "1.8.0",
   "modelThinkingLevels": {
-    "strata/qwen3.8-flash-next-iq3_s": "xhigh"
+    "strata/qwen3.8-flash-next-iq3_s": "xhigh",
+    "strata/qwen4-35b-a3b-balanced": "xhigh"
   },
   "selfUpdateCommand": [
     "mise",

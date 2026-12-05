@@ -20,6 +20,31 @@
             "input": 0,
             "output": 0
           },
+          "id": "qwen4-35b-a3b-balanced",
+          "input": [
+            "text"
+          ],
+          "maxTokens": 32768,
+          "name": "Qwen4-35B-A3B (Strata, local)",
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "high": "high",
+            "low": "low",
+            "max": "xhigh",
+            "medium": "high",
+            "minimal": null,
+            "off": "none",
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "contextWindow": 262144,
+          "cost": {
+            "cacheRead": 0,
+            "cacheWrite": 0,
+            "input": 0,
+            "output": 0
+          },
           "id": "qwen3.8-flash-next-iq3_s",
           "input": [
             "text"
