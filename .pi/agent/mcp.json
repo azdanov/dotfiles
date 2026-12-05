@@ -6,7 +6,6 @@
       "url": "https://mcp.docs.astro.build/mcp"
     },
     "aws-knowledge-mcp-server": {
-      "enabled": false,
       "url": "https://knowledge-mcp.global.api.aws"
     },
     "cloudflare-docs": {
@@ -34,7 +33,12 @@
       "url": "https://api.githubcopilot.com/mcp/"
     },
     "k6": {
-      "args": ["run", "--rm", "-i", "grafana/mcp-k6"],
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "grafana/mcp-k6"
+      ],
       "command": "docker",
       "enabled": false,
       "timeout": 120
@@ -47,7 +51,6 @@
       "url": "https://mcp.kagi.com/mcp"
     },
     "mdn": {
-      "enabled": false,
       "url": "https://mcp.mdn.mozilla.net"
     },
     "microsoft": {
@@ -55,12 +58,18 @@
       "url": "https://learn.microsoft.com/api/mcp"
     },
     "next-devtools": {
-      "args": ["-y", "next-devtools-mcp@latest"],
+      "args": [
+        "-y",
+        "next-devtools-mcp@latest"
+      ],
       "command": "npx",
       "enabled": false
     },
     "playwright": {
-      "args": ["-y", "@playwright/mcp@latest"],
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ],
       "command": "npx",
       "enabled": false
     },
@@ -80,11 +89,18 @@
     },
     "wordcraft": {
       "command": "wordcraft-cli",
-      "args": ["mcp"]
+      "args": [
+        "mcp"
+      ]
     },
     "zig-docs": {
       "command": "npx",
-      "args": ["-y", "zig-mcp@latest", "--doc-source", "local"],
+      "args": [
+        "-y",
+        "zig-mcp@latest",
+        "--doc-source",
+        "local"
+      ],
       "description": "Zig standard library and builtin function docs (Markdown, low-token) served by your local Zig compiler via zig std."
     },
     "nuget-package-server": {
