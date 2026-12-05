@@ -3,16 +3,6 @@
   "compaction": {
     "enabled": true,
     "keepRecentTokens": 20000,
-    "modelOverrides": {
-      "strata/qwen4-35b-a3b-balanced": {
-        "keepRecentTokens": 4000,
-        "reserveTokens": 127144
-      },
-      "strata/qwen3.8-flash-next-iq3_s": {
-        "keepRecentTokens": 4000,
-        "reserveTokens": 127144
-      }
-    },
     "reserveTokens": 16384
   },
   "defaultModel": "qwen4-35b-a3b-balanced",
