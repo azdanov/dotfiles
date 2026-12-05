@@ -90,8 +90,13 @@
     "wordcraft": {
       "command": "wordcraft-cli",
       "args": [
-        "mcp"
-      ]
+        "mcp",
+        "--automation-read-root",
+        "~",
+        "--automation-write-root",
+        "~"
+      ],
+      "description": "WordCraft (.docx, rtf, odt, doc, pdf/png render) over stdio. Files are confined to the automation roots above (pi expands ~): reads anywhere under home, writes anywhere under home, so pass paths inside home. wordcraft-cli mcp refuses to start without both roots. Several documents stay open at once, so list_documents before targeting one by doc id; the active document is the default."
     },
     "zig-docs": {
       "command": "npx",
