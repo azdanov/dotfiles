@@ -3,7 +3,6 @@
 "aqua:ast-grep/ast-grep" = "latest"
 "aqua:gradle/gradle" = "latest"
 "github:google/google-java-format" = "latest"
-"npm:@qwen-code/qwen-code" = "latest"
 "npm:json-sort-cli" = "latest"
 "npm:npm-check-updates" = "latest"
 "npm:prettier" = "latest"
@@ -38,10 +37,8 @@ fzf = "latest"
 "aqua:yadm-dev/yadm" = "latest"
 rumdl = "latest"
 "github:harehare/mq" = "latest"
-"npm:opencode-kagi-search" = "latest"
 stylua = "latest"
 "aqua:Kampfkarren/selene" = "latest"
-opencode = { version = "latest", allow_builds = ["@opencode/cli"] }
 pi = { version = "latest", auto_update = true }
 terraform-ls = "latest"
 "npm:bash-language-server" = "latest"
@@ -62,8 +59,8 @@ just = "1.59.0"
 idiomatic_version_file_enable_tools = ["java"]
 auto_update = true
 # Vendor-backed and mainstream tools skip the 24h release-age holdback; small
-# third-party packages (json-sort-cli, npm-check-updates, opencode-kagi-search,
-# harehare/mq, rumdl) keep it. Entries are short names or full backend IDs.
+# third-party packages (json-sort-cli, npm-check-updates, harehare/mq, rumdl)
+# keep it. Entries are short names or full backend IDs.
 minimum_release_age_excludes = [
   "aqua:Kampfkarren/selene",
   "aqua:apache/maven",
@@ -85,9 +82,7 @@ minimum_release_age_excludes = [
   "lazygit",
   "mongosh",
   "node",
-  "npm:@qwen-code/qwen-code",
   "npm:prettier",
-  "opencode",
   "pi",
   "pnpm",
   "rg",
