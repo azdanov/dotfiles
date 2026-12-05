@@ -1,5 +1,10 @@
 {
   "agent": {
+    "commit_message_model": {
+      "provider": "Qwen",
+      "model": "qwen3.8-flash",
+      "enable_thinking": false
+    },
     "default_model": {
       "effort": "medium",
       "enable_thinking": true,
@@ -152,13 +157,13 @@
       "favorite_config_option_values": {
         "model": [
           "qwen-token-plan-individual/qwen4-max",
-          "strata/qwen3.8-flash-next-iq3_s",
+          "strata/qwen4-35b-a3b-balanced",
           "qwen-token-plan-individual/qwen3.8-flash"
         ]
       },
       "default_config_options": {
         "thought_level": "xhigh",
-        "model": "strata/qwen3.8-flash-next-iq3_s"
+        "model": "strata/qwen4-35b-a3b-balanced"
       },
       "type": "registry"
     },
@@ -277,6 +282,23 @@
       "Home": {
         "api_url": "http://192.168.50.34:8080/v1",
         "available_models": [
+          {
+            "capabilities": {
+              "chat_completions": true,
+              "images": false,
+              "interleaved_reasoning": true,
+              "max_tokens_parameter": false,
+              "parallel_tool_calls": true,
+              "prompt_cache_key": false,
+              "tools": true
+            },
+            "display_name": "Qwen4-35B-A3B (local)",
+            "max_completion_tokens": 32768,
+            "max_output_tokens": 32768,
+            "max_tokens": 262144,
+            "name": "qwen4-35b-a3b-balanced",
+            "reasoning_effort": "xhigh"
+          },
           {
             "capabilities": {
               "chat_completions": true,
