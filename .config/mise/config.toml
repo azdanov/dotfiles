@@ -1,14 +1,11 @@
 [tools]
 "aqua:apache/maven" = "latest"
-"aqua:ast-grep/ast-grep" = "latest"
 "aqua:gradle/gradle" = "latest"
 "github:google/google-java-format" = "latest"
 "npm:json-sort-cli" = "latest"
 "npm:npm-check-updates" = "latest"
 "npm:prettier" = "latest"
-aws = { version = "latest", symlink_bins = "true" }
 bun = "latest"
-go = "latest"
 java = "lts"
 k6 = "latest"
 kotlin = { version = "latest", asset_pattern = "kotlin-compiler-*.zip", bin_path = "kotlinc/bin" }
@@ -36,7 +33,6 @@ fzf = "latest"
 "aqua:tailwindlabs/tailwindcss" = "latest"
 "aqua:yadm-dev/yadm" = "latest"
 rumdl = "latest"
-"github:harehare/mq" = "latest"
 stylua = "latest"
 "aqua:Kampfkarren/selene" = "latest"
 pi = { version = "latest", auto_update = true }
