@@ -55,23 +55,20 @@ just = "1.59.0"
 idiomatic_version_file_enable_tools = ["java"]
 auto_update = true
 # Vendor-backed and mainstream tools skip the 24h release-age holdback; small
-# third-party packages (json-sort-cli, npm-check-updates, harehare/mq, rumdl)
-# keep it. Entries are short names or full backend IDs.
+# third-party packages (json-sort-cli, npm-check-updates, rumdl) keep it.
+# Entries are short names or full backend IDs.
 minimum_release_age_excludes = [
   "aqua:Kampfkarren/selene",
   "aqua:apache/maven",
-  "aqua:ast-grep/ast-grep",
   "aqua:gradle/gradle",
   "aqua:tailwindlabs/tailwindcss",
   "aqua:yadm-dev/yadm",
-  "aws",
   "bun",
   "eza",
   "fd",
   "fzf",
   "gh",
   "github:google/google-java-format",
-  "go",
   "java",
   "k6",
   "kotlin",
