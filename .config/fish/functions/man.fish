@@ -15,6 +15,12 @@ function man --wraps man --description 'Format and display manual pages'
     set -lx LESS_TERMCAP_ue $end
     set -lx LESS '-R -s'
 
+    # Kept function-local: the nvim viewer needs a tty, and man is the only
+    # pager here that checks for one first. Tools that page unconditionally
+    # (aws-cli's --help) would otherwise block on it forever. NB: `set -lx`
+    # inside a block does not export, hence the inline condition.
+    set -lx MANPAGER (type -q nvim; and echo 'nvim +Man!'; or echo 'less')
+
     set -lx GROFF_NO_SGR yes # fedora
 
     set -lx MANPATH (string join : $MANPATH)
