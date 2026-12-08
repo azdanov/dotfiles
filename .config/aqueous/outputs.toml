@@ -89,6 +89,7 @@ scale = 1.25
 # panel in a non-overlapping horizontal row when the dock is connected, and on
 # machines without a built-in panel the whole block is inert.
 enabled = true
+adaptive_sync = true
 
 [[output]]
 # Identity hash of make/model/serial, reported as `edid_sha256` by

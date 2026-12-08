@@ -19,26 +19,15 @@
         "Authorization": "Bearer ${GITHUB_API_KEY}"
       },
       "toolExposure": {
-        "add_reply_to_pull_request_comment": "hidden",
         "assign_copilot_to_issue": "hidden",
-        "create_branch": "hidden",
         "create_pull_request_with_copilot": "hidden",
-        "create_repository": "hidden",
-        "fork_repository": "hidden",
         "get_copilot_job_status": "hidden",
-        "request_copilot_review": "hidden",
-        "run_secret_scanning": "hidden",
-        "sub_issue_write": "hidden"
+        "request_copilot_review": "hidden"
       },
       "url": "https://api.githubcopilot.com/mcp/"
     },
     "k6": {
-      "args": [
-        "run",
-        "--rm",
-        "-i",
-        "grafana/mcp-k6"
-      ],
+      "args": ["run", "--rm", "-i", "grafana/mcp-k6"],
       "command": "docker",
       "enabled": false,
       "timeout": 120
@@ -58,18 +47,12 @@
       "url": "https://learn.microsoft.com/api/mcp"
     },
     "next-devtools": {
-      "args": [
-        "-y",
-        "next-devtools-mcp@latest"
-      ],
+      "args": ["-y", "next-devtools-mcp@latest"],
       "command": "npx",
       "enabled": false
     },
     "playwright": {
-      "args": [
-        "-y",
-        "@playwright/mcp@latest"
-      ],
+      "args": ["-y", "@playwright/mcp@latest"],
       "command": "npx",
       "enabled": false
     },
@@ -85,7 +68,8 @@
     },
     "gtk-mcp": {
       "command": "/usr/bin/gtk-mcp",
-      "description": "Inspect and drive a running GTK4 app from inside its process: widget tree, queries, clicks and entry text, layout/CSS, actions and shortcuts, a11y, per-widget PNG captures."
+      "description": "Inspect and drive a running GTK4 app from inside its process: widget tree, queries, clicks and entry text, layout/CSS, actions and shortcuts, a11y, per-widget PNG captures.",
+      "enabled": false
     },
     "wordcraft": {
       "command": "wordcraft-cli",
@@ -96,17 +80,14 @@
         "--automation-write-root",
         "~"
       ],
-      "description": "WordCraft (.docx, rtf, odt, doc, pdf/png render) over stdio. Files are confined to the automation roots above (pi expands ~): reads anywhere under home, writes anywhere under home, so pass paths inside home. wordcraft-cli mcp refuses to start without both roots. Several documents stay open at once, so list_documents before targeting one by doc id; the active document is the default."
+      "description": "WordCraft (.docx, rtf, odt, doc, pdf/png render) over stdio. Files are confined to the automation roots above (pi expands ~): reads anywhere under home, writes anywhere under home, so pass paths inside home. wordcraft-cli mcp refuses to start without both roots. Several documents stay open at once, so list_documents before targeting one by doc id; the active document is the default.",
+      "enabled": false
     },
     "zig-docs": {
       "command": "npx",
-      "args": [
-        "-y",
-        "zig-mcp@latest",
-        "--doc-source",
-        "local"
-      ],
-      "description": "Zig standard library and builtin function docs (Markdown, low-token) served by your local Zig compiler via zig std."
+      "args": ["-y", "zig-mcp@latest", "--doc-source", "local"],
+      "description": "Zig standard library and builtin function docs (Markdown, low-token) served by your local Zig compiler via zig std.",
+      "enabled": false
     },
     "nuget-package-server": {
       "command": "/home/azdanov/.local/share/mise/shims/nuget-package-server",

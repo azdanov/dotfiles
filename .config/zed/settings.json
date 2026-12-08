@@ -6,10 +6,10 @@
       "enable_thinking": false
     },
     "default_model": {
-      "effort": "medium",
+      "effort": "xhigh",
       "enable_thinking": true,
-      "model": "qwen4-max",
-      "provider": "Qwen"
+      "model": "claude-haiku-5.5",
+      "provider": "copilot_chat"
     },
     "default_profile": "write",
     "dock": "right",
