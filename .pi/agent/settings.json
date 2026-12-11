@@ -23,7 +23,7 @@
     "-builtin:llama.cpp"
   ],
   "hideThinkingBlock": false,
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.9.1",
   "modelThinkingLevels": {
     "strata/qwen4-35b-a3b-balanced": "xhigh"
   },
@@ -37,5 +37,6 @@
     "npm:@juicesharp/rpiv-ask-user-question",
     "npm:@narumitw/pi-lsp",
     "npm:@aliou/pi-processes"
-  ]
+  ],
+  "radiusIntroShown": true
 }

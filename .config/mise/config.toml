@@ -47,9 +47,14 @@ tombi = "latest"
 oxlint = "latest"
 dart = "3.12.2"
 meson = "1.12.1"
-just = "1.59.0"
+just = "latest"
 "dotnet:roslyn-language-server" = "latest"
 "dotnet:nugetpackageserver" = "latest"
+prek = "latest"
+act = "latest"
+yq = "latest"
+actionlint = "latest"
+qdns = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["java"]
