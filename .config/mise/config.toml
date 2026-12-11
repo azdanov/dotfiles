@@ -55,6 +55,8 @@ act = "latest"
 yq = "latest"
 actionlint = "latest"
 qdns = "latest"
+"pypi:reuse" = "latest"
+"pypi:nvchecker" = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["java"]
