@@ -549,6 +549,7 @@ blur = false
 opacity = 1.0
 hdr_expand = true
 overlay_plane = "prefer"
+decoration = "csd" # no shell titlebar
 
 [[window]]
 app_id = "steam_app_*"
@@ -557,6 +558,7 @@ blur = false
 opacity = 1.0
 hdr_expand = true
 overlay_plane = "prefer"
+decoration = "csd" # no shell titlebar
 
 # -----------------------------------------------------------------------------
 # Global integer-ceil opt-outs for fullscreen media. First-match-wins: keep
@@ -576,3 +578,4 @@ buffer_scale_policy = "native"
 blur = false
 opacity = 1.0
 overlay_plane = "prefer"
+decoration = "csd" # no shell titlebar
