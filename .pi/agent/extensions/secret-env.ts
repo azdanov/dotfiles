@@ -10,6 +10,7 @@ import { readFileSync } from "node:fs";
 const secrets: Record<string, string> = {
   KAGI_API_KEY: "kagi",
   GITHUB_API_KEY: "github",
+  SEAFOAM_OBS_BASIC_AUTH: "seafoam-obs-basic-auth",
 };
 
 const home = process.env.HOME ?? "";

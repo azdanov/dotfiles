@@ -2,6 +2,9 @@
 "aqua:apache/maven" = "latest"
 "aqua:gradle/gradle" = "latest"
 "github:google/google-java-format" = "latest"
+"github:VictoriaMetrics-Community/mcp-victoriatraces" = "latest"
+"github:VictoriaMetrics/mcp-victorialogs" = "latest"
+"github:VictoriaMetrics/mcp-victoriametrics" = "latest"
 "npm:json-sort-cli" = "latest"
 "npm:npm-check-updates" = "latest"
 "npm:prettier" = "latest"
@@ -54,9 +57,9 @@ prek = "latest"
 act = "latest"
 yq = "latest"
 actionlint = "latest"
-qdns = "latest"
 "pypi:reuse" = "latest"
 "pypi:nvchecker" = "latest"
+doggo = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["java"]

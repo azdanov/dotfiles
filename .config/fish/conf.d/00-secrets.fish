@@ -11,6 +11,7 @@ if status is-interactive
     __load_secret KAGI_API_KEY ~/.secrets/kagi
     __load_secret CDN77_TOKEN ~/.secrets/cdn77
     __load_secret HF_TOKEN ~/.secrets/hf_token
+    __load_secret SEAFOAM_OBS_BASIC_AUTH ~/.secrets/seafoam-obs-basic-auth
 
     functions -e __load_secret # don't leave the helper defined
 

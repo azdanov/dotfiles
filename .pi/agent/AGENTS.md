@@ -8,5 +8,5 @@
 
 ## Local environment
 
-- This development environment is Devario, not Arch Linux. Package management uses `shelly` (rlpm); do not assume `pacman`, `makepkg`, `vercmp` or `alpm` exist. Check Shelly's available commands first. Installed package metadata lives under `/var/lib/shelly/local`.
+- This development environment is Devario, not Arch Linux. Package management uses `shelly` (RLPM) and containers via `podman`; do not assume `pacman`, `makepkg`, `vercmp` or `ALPM` exist. Check Shelly's available commands first. Installed package metadata lives under `/var/lib/shelly/local`.
 - The PKGBUILDs in a repository are packaging targets and do not identify the host distribution.

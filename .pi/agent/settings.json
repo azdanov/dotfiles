@@ -23,7 +23,7 @@
     "-builtin:llama.cpp"
   ],
   "hideThinkingBlock": false,
-  "lastChangelogVersion": "1.9.1",
+  "lastChangelogVersion": "1.10.0",
   "modelThinkingLevels": {
     "strata/qwen4-35b-a3b-balanced": "xhigh"
   },
