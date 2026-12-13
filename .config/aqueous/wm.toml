@@ -10,14 +10,11 @@
 # -----------------------------------------------------------------------------
 # Output management
 # -----------------------------------------------------------------------------
-# Legacy-compatible fallback: physical display settings in outputs.toml are
-# checked first, and values omitted there continue to come from this section.
-# New configurations should place [display], physical [[output]] fields, and
-# display profiles in ~/.config/aqueous/outputs.toml. Per-output `layout`
-# mappings remain valid here and in layout.toml.
-# Physical display policy lives in ~/.config/aqueous/outputs.toml. Once that
-# file declares an output it takes precedence for these keys, so they stay
+# Legacy-compatible fallback: physical display settings in outputs.toml take
+# precedence, and values omitted there come from this section. That file now
+# owns the display policy, so [display] and the physical [[output]] fields stay
 # commented here and the two files do not both claim the same policy.
+# Per-output `layout` mappings remain valid here and in layout.toml.
 # identify_by and rollback_seconds are retained compatibility fields which
 # parse but do not affect matching or rollback; their defaults ("edid", 0)
 # match what used to be written here.
@@ -197,9 +194,9 @@
 # Enabled together with hdr = true in outputs.toml for the physical
 # scanout/color-pipeline acceptance pass. Both keys below are startup-only: a
 # config reload keeps the running mode, so restart the session to apply them.
-# Warning: overlay_planes is experimental. With HDR10 at 180 Hz it fails the
-# startup prepare and retains the 59.973 fallback; a later session reload applies
-# HDR correctly. Keep it false when HDR must survive a cold start.
+# Startup-only and still experimental: a rejected combined mode+HDR commit
+# falls back to a safe refresh, so test it at a session restart rather than
+# assuming success.
 overlay_planes = false
 # Experimental DRM hardware color conversion: "auto" (default), "on" or "off".
 # Opt-in rollout: while physical validation is in progress, "auto" behaves
@@ -216,10 +213,6 @@ color_pipeline = "on"
 # commits. Useful for diagnosing presentation stalls; verbose (roughly a line per
 # frame). Startup-only: restart Aqueous after changing this. An explicit
 # AQUEOUS_TRACE_FLIP environment variable overrides this setting.
-# Enabled for the Warframe pass: the pipeline-root-change and HDR
-# image-description lines are the only in-band evidence that a color pipeline was
-# committed rather than merely discovered, and hardware conversion is rejected
-# while a visible hardware cursor is present. Set back to false when finished.
 trace_flip = false
 
 # -----------------------------------------------------------------------------
@@ -254,32 +247,45 @@ right = 0
 # transparent corners drawn by applications cannot be filled by this setting.
 # -----------------------------------------------------------------------------
 [decoration]
-corner_radius = 15 # logical pixels, 0–128; try 8 for subtler rounding
-renderer = "shell" # Pearl draws themed titlebars for SSD windows; "compositor" keeps built-in borders
+corner_radius = 15  # logical pixels, 0–128; try 8 for subtler rounding
+renderer = "shell"  # Pearl draws themed titlebars for SSD windows; "compositor" keeps built-in borders
 
 # -----------------------------------------------------------------------------
 # Backdrop blur (available in the default Vulkan-effects build). Applied behind
 # window and layer-shell content with masks controlled by rules.toml.
 # -----------------------------------------------------------------------------
 [blur]
-enabled = true # set true to enable compositor backdrop blur
-radius = 10 # blur radius in pixels
-passes = 8 # number of blur passes (higher = blurrier, costlier)
-noise = 0.0 # stable screen-space noise, 0.0–1.0
-contrast = 1.0 # backdrop contrast, 0.0–2.0; 1.0 is neutral
-brightness = 1.0 # backdrop brightness, 0.0–2.0; 1.0 is neutral
-vibrancy = 0.0 # saturation boost, 0.0–1.0
-vibrancy_darkness = 0.0 # vibrancy applied to dark colors, 0.0–1.0
-max_luminance = 0.0 # backdrop luminance ceiling in cd/m²; 0.0 disables
+enabled = true  # set true to enable compositor backdrop blur
+radius = 10  # blur radius in pixels
+passes = 8  # number of blur passes (higher = blurrier, costlier)
+noise = 0.0  # stable screen-space noise, 0.0–1.0
+contrast = 1.0  # backdrop contrast, 0.0–2.0; 1.0 is neutral
+brightness = 1.0  # backdrop brightness, 0.0–2.0; 1.0 is neutral
+vibrancy = 0.0  # saturation boost, 0.0–1.0
+vibrancy_darkness = 0.0  # vibrancy applied to dark colors, 0.0–1.0
+max_luminance = 0.0  # backdrop luminance ceiling in cd/m²; 0.0 disables
 
 # Default window-content opacity (requires Aqueous with opacity support).
 # Per-window overrides live in rules.toml as `opacity = 0.85`.
 [opacity]
-enabled = false # set true to apply opacity to window content
-value = 0.85 # stable opacity when focus_sensitive = false
-focus_sensitive = false # true = use focused/unfocused below per window focus
-focused = 1.0 # focused-window opacity when focus_sensitive = true
-unfocused = 0.9 # unfocused-window opacity when focus_sensitive = true
+enabled = false  # set true to apply opacity to window content
+value = 0.85  # stable opacity when focus_sensitive = false
+focus_sensitive = false  # true = use focused/unfocused below per window focus
+focused = 1.0  # focused-window opacity when focus_sensitive = true
+unfocused = 0.9  # unfocused-window opacity when focus_sensitive = true
+
+# -----------------------------------------------------------------------------
+# Colorblind filter (v1.4.2+). Display-wide daltonization remaps the hues each
+# deficiency confuses while preserving neutral grays; it corrects, it does not
+# simulate. Uses the DRM hardware color pipeline ([render].color_pipeline) when
+# available, otherwise the renderer composes the same matrix. Live-reloadable.
+# Per-output overrides: same keys in outputs.toml [[output]] blocks. Mirrors and
+# capture cards are unfiltered by default and screen sharing is always raw.
+# See docs/colorblind-filter.md.
+# -----------------------------------------------------------------------------
+[accessibility]
+color_filter = "off"  # off | protanopia | deuteranopia | tritanopia
+color_filter_strength = 1.0  # correction strength 0.0-1.0; pinned to the built-in default
 
 # Client buffer scaling. `native` advertises the exact fractional output scale
 # and is the default. `integer-ceil` asks fractional-aware clients for the next
@@ -294,8 +300,8 @@ unfocused = 0.9 # unfocused-window opacity when focus_sensitive = true
 # the stock filters; `high-quality` opts into the area downscale whenever
 # minified. Requires Vulkan effects (the default build).
 [scaling]
-buffer_policy = "native" # native | integer-ceil
-scale_filter = "auto" # auto | bilinear | nearest | high-quality
+buffer_policy = "native"  # native | integer-ceil
+scale_filter = "auto"  # auto | bilinear | nearest | high-quality
 
 # Workspace slide animation. `rate = 0` selects the compiled default rate;
 # larger positive values settle more quickly. Animations can also be compiled
@@ -310,7 +316,7 @@ rate = 0.0
 # -----------------------------------------------------------------------------
 [actions]
 toggle_start_menu = "aqueous-shell-action launcher"
-screenshot = "grabit -c" # native freeze + region selector, copy to clipboard
+screenshot = "grabit -c"  # native freeze + region selector, copy to clipboard
 lock_screen = "aqueous-shell-action lock"
 spawn_terminal = "kitty"
 
@@ -335,12 +341,14 @@ spawn_terminal = "kitty"
 # -----------------------------------------------------------------------------
 [keybinds]
 # --- Window / session ---
-toggle_start_menu = "Super+Space" # default
-spawn_terminal = "Super+Return" # default
-screenshot = "Print" # default; select a region and copy it
-close_focused = "Super+Q" # default
-toggle_overview = "Super+W" # default; active-workspace window overview
-cycle_focus = ["Super+Tab", "Alt+Tab"] # animated cycling within this workspace
+toggle_start_menu = "Super+Space"  # default
+spawn_terminal = "Super+Return"  # default
+screenshot = "Print"  # default; select a region and copy it
+close_focused = "Super+Q"  # default
+toggle_overview = "Super+W"  # default; active-workspace window overview
+toggle_pinboard = "Super+F1"  # default; show/hide the pinned-window overlay
+pin_focused_window = "Super+Shift+F1"  # default; pin/unpin focused window (one session-global slot)
+cycle_focus = ["Super+Tab", "Alt+Tab"]  # animated cycling within this workspace
 cycle_focus_reverse = ["Super+Shift+Tab", "Alt+Shift+Tab"]
 # Upstream now defaults Super+Tab to the global switcher instead, which walks
 # every workspace and output. Both paths stay reachable while a client grabs
@@ -349,21 +357,21 @@ cycle_focus_reverse = ["Super+Shift+Tab", "Alt+Shift+Tab"]
 # window_switcher_next     = ["Super+Tab", "Alt+Tab"]
 # window_switcher_previous = ["Super+Shift+Tab", "Alt+Shift+Tab"]
 # window_switcher_dismiss  = [] # releasing the initiating modifier also closes it
-lock_screen = "Super+Ctrl+L" # default; runs [actions].lock_screen
+lock_screen = "Super+Ctrl+L"  # default; runs [actions].lock_screen
 
 # --- Directional focus (scrolling: left/right columns, up/down column members) ---
-focus_left = "Super+H" # default
-focus_right = "Super+L" # default
-focus_up = "Super+K" # default
-focus_down = "Super+J" # default
+focus_left = "Super+H"  # default
+focus_right = "Super+L"  # default
+focus_up = "Super+K"  # default
+focus_down = "Super+J"  # default
 
 # --- Scrolling-layout viewport, stacking, and column movement ---
-scroll_viewport_left = "Super+Comma" # legacy alias
-scroll_viewport_right = "Super+Period" # legacy alias
-scroll_viewport_left_arrow = "Super+Left" # default
-scroll_viewport_right_arrow = "Super+Right" # default
-scroll_viewport_up = "Super+Up" # scroll the focused column without changing focus
-scroll_viewport_down = "Super+Down" # scroll the focused column without changing focus
+scroll_viewport_left = "Super+Comma"  # legacy alias
+scroll_viewport_right = "Super+Period"  # legacy alias
+scroll_viewport_left_arrow = "Super+Left"  # default
+scroll_viewport_right_arrow = "Super+Right"  # default
+scroll_viewport_up = "Super+Up"  # scroll the focused column without changing focus
+scroll_viewport_down = "Super+Down"  # scroll the focused column without changing focus
 # Wheel navigation defaults; replace a chord or set [] to disable that action.
 # In horizontal scrolling layouts, wheel_scroll_left does the same viewport
 # pan as scroll_viewport_left_arrow (Super+Left); wheel_scroll_right does the
@@ -391,14 +399,14 @@ scroll_viewport_down = "Super+Down" # scroll the focused column without changing
 # wheel_scroll_up    = []
 # wheel_scroll_down  = []
 # Choose one assignment per action when uncommenting examples.
-move_column_left = "Super+Shift+H" # default
-move_column_right = "Super+Shift+L" # default
-toggle_scrolling_full_width = "Super+Ctrl+F" # expand only the focused column; press again to restore
-consume_window_into_column = "Super+Ctrl+J" # pull the first window from the right into this column
-expel_window_from_column = "Super+Ctrl+K" # move the focused stacked window into a new column
+move_column_left = "Super+Shift+H"  # default
+move_column_right = "Super+Shift+L"  # default
+toggle_scrolling_full_width = "Super+Ctrl+F"  # expand only the focused column; press again to restore
+consume_window_into_column = "Super+Ctrl+J"  # pull the first window from the right into this column
+expel_window_from_column = "Super+Ctrl+K"  # move the focused stacked window into a new column
 
 # --- Opt-in actions (no default chord) ---
-reload_config = "Super+R" # immediately reload all TOML snapshots
+reload_config = "Super+R"  # immediately reload all TOML snapshots
 # reload_rules        = "Super+Shift+R"    # reload only rules.toml
 
 # Per-engine semantics:
@@ -410,16 +418,16 @@ reload_config = "Super+R" # immediately reload all TOML snapshots
 #   composable        → delegate to the focused window's configured child;
 #                       cross-region drops exchange region membership
 #   float/stacking    → use the nudge/resize/snap actions documented below
-move_window_left = "Super+Shift+Left" # default
-move_window_right = "Super+Shift+Right" # default
-move_window_up = "Super+Shift+Up" # default
-move_window_down = "Super+Shift+Down" # default
+move_window_left = "Super+Shift+Left"  # default
+move_window_right = "Super+Shift+Right"  # default
+move_window_up = "Super+Shift+Up"  # default
+move_window_down = "Super+Shift+Down"  # default
 
-# Layout-switch sugar: resolves through [layout.slots] above.
-set_layout_primary = "Super+T" # → tile
-set_layout_secondary = "Super+F" # → scrolling
-set_layout_tertiary = "Super+M" # → monocle
-set_layout_quaternary = "Super+G" # → grid
+# Layout-switch sugar: resolves through [layout.slots] (compiled-in defaults here).
+set_layout_primary = "Super+T"  # → tile
+set_layout_secondary = "Super+F"  # → scrolling
+set_layout_tertiary = "Super+M"  # → monocle
+set_layout_quaternary = "Super+G"  # → grid
 
 # --- Workspaces (ext-workspace-v1) ---
 # Workspaces are exclusive: a window lives on exactly one workspace and exactly
@@ -449,9 +457,9 @@ move_to_workspace_8 = "Super+Shift+8"
 move_to_workspace_9 = "Super+Shift+9"
 
 # Directional switching / moving + back-and-forth.
-focus_workspace_up = "Super+Bracketleft" # previous workspace in the list
-focus_workspace_down = "Super+Bracketright" # next workspace in the list
-focus_previous_workspace = "Super+BackSpace" # back-and-forth
+focus_workspace_up = "Super+Bracketleft"  # previous workspace in the list
+focus_workspace_down = "Super+Bracketright"  # next workspace in the list
+focus_previous_workspace = "Super+BackSpace"  # back-and-forth
 move_to_workspace_up = "Super+Shift+Bracketleft"
 move_to_workspace_down = "Super+Shift+Bracketright"
 
@@ -461,7 +469,7 @@ focus_output_left = "Super+Ctrl+Comma"
 focus_output_right = "Super+Ctrl+Period"
 move_to_output_left = "Super+Shift+Comma"
 move_to_output_right = "Super+Shift+Period"
-rotate_output_clockwise = "Super+Ctrl+R" # rotate the output beneath the mouse by 90°
+rotate_output_clockwise = "Super+Ctrl+R"  # rotate the output beneath the mouse by 90°
 # The following chords are FREE in the exclusive workspace model. Bind them to
 # anything you like, e.g. under [keybinds.custom]:
 #   Super+0, Super+Shift+0
@@ -474,11 +482,11 @@ rotate_output_clockwise = "Super+Ctrl+R" # rotate the output beneath the mouse b
 # fullscreen window per workspace is allowed (toggling another on the same
 # workspace auto-restores the prior; other workspaces keep their own).
 # Minimized windows are excluded from layout + focus cycle.
-toggle_fullscreen = "Super+Shift+F" # default
-toggle_maximize = "Super+Shift+M" # default
-toggle_floating = "Super+Shift+Space" # default
-toggle_minimize = "Super+N" # default — hide from layout
-unminimize_last = "Super+Shift+N" # default — restore most-recent minimized
+toggle_fullscreen = "Super+Shift+F"  # default
+toggle_maximize = "Super+Shift+M"  # default
+toggle_floating = "Super+Shift+Space"  # default
+toggle_minimize = "Super+N"  # default — hide from layout
+unminimize_last = "Super+Shift+N"  # default — restore most-recent minimized
 
 # Stacking/freeform actions are opt-in so existing chords remain unchanged:
 # raise_window = "Super+PageUp"
@@ -500,7 +508,7 @@ unminimize_last = "Super+Shift+N" # default — restore most-recent minimized
 # --- Pointer ---
 # Hold-to-untrap: while this chord is held down any active pointer constraint
 # (mouse "trap" from games etc.) is released; on release the trap re-engages.
-untrap_pointer = "Super+grave" # default; reserved for pointer untrap
+untrap_pointer = "Super+grave"  # default; reserved for pointer untrap
 
 # Examples of the array form and explicit unbind:
 #   cycle_focus = ["Super+Tab", "Alt+Tab"]
@@ -533,18 +541,18 @@ untrap_pointer = "Super+grave" # default; reserved for pointer untrap
 # Region capture through grabit's annotator (-e); the default action copies it.
 "Ctrl+Shift+Print" = "spawn:grabit -e"
 "Super+B" = "spawn:firefox-developer-edition"
-"Super+V" = "spawn:cursor-clip-toggle" # Cursor Clip overlay; Pearl's clipboard UI is removed from the bar.
+"Super+V" = "spawn:cursor-clip-toggle"  # Cursor Clip overlay; Pearl's clipboard UI is removed from the bar.
 "XF86AudioRaiseVolume" = "spawn:wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
 "XF86AudioLowerVolume" = "spawn:wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
 "XF86AudioMute" = "spawn:wpctl set-mute   @DEFAULT_AUDIO_SINK@ toggle"
 "XF86AudioMicMute" = "spawn:wpctl set-mute   @DEFAULT_AUDIO_SOURCE@ toggle"
 "XF86MonBrightnessUp" = "spawn:brightnessctl set +5%"
 "XF86MonBrightnessDown" = "spawn:brightnessctl set 5%-"
-# ThinkPad keyboard backlight: a separate leds-class device (tpacpi::kbd_backlight,
-# 0-2), not the amdgpu_bl1 backlight, hence the explicit -d selector. Sysfs is
-# root-only here; brightnessctl reaches it over the D-Bus system bus, same as the
-# monitor keys. Use the postfix step form -- a leading "-1" is parsed as a flag
-# and the command then exits without changing anything.
+# Keyboard backlight: the tpacpi::kbd_backlight leds-class device (levels 0-2)
+# is separate from the panel backlight, hence the explicit -d selector.
+# brightnessctl reaches its root-only sysfs over D-Bus, same as the monitor
+# keys. Use the postfix step form -- a leading "-1" is parsed as a flag and
+# the command then exits without changing anything.
 "XF86KbdBrightnessUp" = "spawn:brightnessctl -d tpacpi::kbd_backlight set 1+"
 "XF86KbdBrightnessDown" = "spawn:brightnessctl -d tpacpi::kbd_backlight set 1-"
 "XF86AudioPlay" = "spawn:playerctl play-pause"
@@ -646,4 +654,4 @@ path = "~/.config/aqueous/rules.toml"
 [bell]
 mode = "visual"
 sound_file = ""
-volume = 0.5 # 0.0 through 1.0; changes only the bell stream, not system volume
+volume = 0.5  # 0.0 through 1.0; changes only the bell stream, not system volume

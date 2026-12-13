@@ -18,7 +18,7 @@ apply_on_start = true
 apply_on_reload = true
 # Named profile to try after a rejected output transaction. Empty = no fallback.
 # "laptop" (defined at the bottom) is the known-good state to land in when a
-# docked transaction is rejected, e.g. the ultrawide's 180 Hz + HDR/DSC case.
+# docked transaction is rejected.
 fallback_profile = "laptop"
 
 # Repeat [[output]] for each monitor. Later matching entries override earlier
@@ -83,8 +83,8 @@ fallback_profile = "laptop"
 edid = "sha256:e539113c53c49c56221fbd0e9df536a9d48b00d6006777b3e74dec99a32adc8d"
 mode = "1920x1200@60.003"
 scale = 1.25
-# Deliberately unpositioned. An explicit [0, 0] here would overlap the docked
-# ultrawide's explicit [0, 0], and configured positions are honored verbatim
+# Deliberately unpositioned: an explicit [0, 0] would overlap the docked
+# external monitor's [0, 0], and configured positions are honored verbatim
 # (only unconfigured outputs get automatic placement). Aqueous appends this
 # panel in a non-overlapping horizontal row when the dock is connected, and on
 # machines without a built-in panel the whole block is inert.
@@ -95,9 +95,8 @@ adaptive_sync = true
 # Identity hash of make/model/serial, reported as `edid_sha256` by
 # `aqueousctl outputs --json`. While `edid` is set, `name` is ignored.
 edid = "sha256:5dacba6ceba1427b181e90d6c2d7679f25bfb93a9d9a6b50a6d02cabd19c4eeb"
-# Highest advertised mode. 8-bit SDR fits HBR3 uncompressed; 10-bit HDR uses
-# DSC and may retrain the link down to HBR2 (verified 2026-12-04). See
-# ~/.config/aqueous/TESTING.md.
+# Highest advertised mode. 143.975 is the uncompressed fallback for links
+# without the bandwidth for HDR's DSC path.
 mode = "3440x1440@179.989"
 scale = 1.0
 position = [0, 0]
@@ -108,19 +107,16 @@ enabled = true
 # there is no usable primary and those rules fall back to normal admission.
 primary = true
 # This panel is VRR-capable. adaptive_sync is off by default and does not
-# inherit the hardware state, so it stays off until set here or in wm.toml.
-# Pair it with fullscreen_only_adaptive_sync to limit VRR to a visible
-# fullscreen app on this output.
-# adaptive_sync = true
-# fullscreen_only_adaptive_sync = true
-# HDR10: the EDID (Dell AW3425DWM) advertises BT.2020 RGB, ST 2084, 10-bit and
-# DSC. desired-content peak is 445.755 cd/m², so "auto" selects the 400 preset
-# (DisplayHDR 400). 180 Hz works with DSC; 143.975 is the uncompressed fallback.
-# Keep color_pipeline = "on" in wm.toml [render].
+# inherit the hardware state, so it must be set here (or in wm.toml);
+# fullscreen_only_adaptive_sync then limits VRR to a visible fullscreen app.
+adaptive_sync = true
+fullscreen_only_adaptive_sync = true
+# HDR10: "auto" picks the mastering preset nearest the panel's advertised
+# peak luminance. Keep color_pipeline = "on" in wm.toml [render].
 hdr = true
 hdr_level = "auto"
 sdr_white_level = 200
-# Auto HDR: expand SDR highlights toward the 400 cd/m² peak. Fullscreen and
+# Auto HDR: expand SDR highlights toward the HDR peak. Fullscreen and
 # content_type = "game" windows are the default scope; hdr_expand in rules.toml
 # overrides per window. Expansion stays in the shader, not the plane pipeline.
 auto_hdr = true
