@@ -157,13 +157,13 @@
       "favorite_config_option_values": {
         "model": [
           "qwen-token-plan-individual/qwen4-max",
-          "strata/qwen4-35b-a3b-balanced",
+          "strata/qwen4-35b-a3b",
           "qwen-token-plan-individual/qwen3.8-flash"
         ]
       },
       "default_config_options": {
         "thought_level": "xhigh",
-        "model": "strata/qwen4-35b-a3b-balanced"
+        "model": "strata/qwen4-35b-a3b"
       },
       "type": "registry"
     },
@@ -296,7 +296,7 @@
             "max_completion_tokens": 32768,
             "max_output_tokens": 32768,
             "max_tokens": 262144,
-            "name": "qwen4-35b-a3b-balanced",
+            "name": "qwen4-35b-a3b",
             "reasoning_effort": "xhigh"
           },
           {
