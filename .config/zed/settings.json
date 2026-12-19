@@ -285,7 +285,7 @@
           {
             "capabilities": {
               "chat_completions": true,
-              "images": false,
+              "images": true,
               "interleaved_reasoning": true,
               "max_tokens_parameter": false,
               "parallel_tool_calls": true,

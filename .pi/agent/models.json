@@ -22,7 +22,8 @@
           },
           "id": "qwen4-35b-a3b",
           "input": [
-            "text"
+            "text",
+            "image"
           ],
           "maxTokens": 32768,
           "name": "Qwen4-35B-A3B (Strata, local)",
