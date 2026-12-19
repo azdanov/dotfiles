@@ -62,10 +62,11 @@
     "playwright": {
       "args": [
         "-y",
-        "@playwright/mcp@latest"
+        "@playwright/mcp@latest",
+        "--config",
+        "/home/azdanov/.pi/agent/playwright-mcp.json"
       ],
-      "command": "npx",
-      "enabled": false
+      "command": "npx"
     },
     "tailwindplus": {
       "args": [
@@ -95,10 +96,8 @@
       "enabled": false
     },
     "zig-docs": {
-      "command": "npx",
+      "command": "zig-mcp",
       "args": [
-        "-y",
-        "zig-mcp@latest",
         "--doc-source",
         "local"
       ],
