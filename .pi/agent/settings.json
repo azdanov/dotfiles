@@ -5,12 +5,12 @@
     "keepRecentTokens": 20000,
     "reserveTokens": 16384
   },
-  "defaultModel": "qwen4-35b-a3b",
+  "defaultModel": "strata",
   "defaultProjectTrust": "always",
   "defaultProvider": "strata",
   "defaultThinkingLevel": "xhigh",
   "enabledModels": [
-    "strata/qwen4-35b-a3b",
+    "strata/generic",
     "qwen-token-plan-individual/qwen4-max",
     "qwen-token-plan-individual/deepseek-v4.1-flash-1214",
     "qwen-token-plan-individual/qwen3.8-flash"
@@ -23,7 +23,7 @@
   "hideThinkingBlock": false,
   "lastChangelogVersion": "1.10.0",
   "modelThinkingLevels": {
-    "strata/qwen4-35b-a3b": "xhigh"
+    "strata/generic": "xhigh"
   },
   "selfUpdateCommand": ["mise", "upgrade", "--global", "pi"],
   "packages": [

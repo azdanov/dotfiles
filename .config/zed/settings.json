@@ -157,13 +157,13 @@
       "favorite_config_option_values": {
         "model": [
           "qwen-token-plan-individual/qwen4-max",
-          "strata/qwen4-35b-a3b",
+          "strata/generic",
           "qwen-token-plan-individual/qwen3.8-flash"
         ]
       },
       "default_config_options": {
         "thought_level": "xhigh",
-        "model": "strata/qwen4-35b-a3b"
+        "model": "strata/generic"
       },
       "type": "registry"
     },
@@ -292,28 +292,11 @@
               "prompt_cache_key": false,
               "tools": true
             },
-            "display_name": "Qwen4-35B-A3B (local)",
+            "display_name": "Strata (local)",
             "max_completion_tokens": 32768,
             "max_output_tokens": 32768,
             "max_tokens": 262144,
-            "name": "qwen4-35b-a3b",
-            "reasoning_effort": "xhigh"
-          },
-          {
-            "capabilities": {
-              "chat_completions": true,
-              "images": false,
-              "interleaved_reasoning": false,
-              "max_tokens_parameter": false,
-              "parallel_tool_calls": false,
-              "prompt_cache_key": false,
-              "tools": true
-            },
-            "display_name": "Qwen3.8-Flash-Next (local)",
-            "max_completion_tokens": 16384,
-            "max_output_tokens": 16384,
-            "max_tokens": 262144,
-            "name": "qwen3.8-flash-next-iq3_s",
+            "name": "generic",
             "reasoning_effort": "xhigh"
           }
         ]
