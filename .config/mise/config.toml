@@ -27,7 +27,6 @@ ty = "latest"
 fd = "latest"
 zoxide = "latest"
 rg = "latest"
-tealdeer = "latest"
 vivid = "latest"
 gh = "latest"
 lazygit = "latest"
@@ -60,6 +59,8 @@ actionlint = "latest"
 "pypi:reuse" = "latest"
 "pypi:nvchecker" = "latest"
 doggo = "latest"
+dust = "latest"
+tlrc = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["java"]
