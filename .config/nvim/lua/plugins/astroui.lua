@@ -4,7 +4,8 @@ return {
   "AstroNvim/astroui",
   dependencies = {
     {
-      "thesimonho/kanagawa-paper.nvim",
+      "thesimonho/kanagawa-paper",
+      branch = "neovim",
       lazy = false,
       priority = 1000,
       opts = {

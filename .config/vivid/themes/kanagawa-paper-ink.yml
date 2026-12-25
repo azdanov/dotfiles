@@ -1,6 +1,6 @@
 # -----------------------------------------------------------------------------
 # Kanagawa Paper Ink
-# Upstream: https://github.com/thesimonho/kanagawa-paper.nvim/master/extras/vivid/kanagawa-paper-ink.yml
+# Upstream: https://github.com/thesimonho/kanagawa-paper/tree/main/extras/vivid/kanagawa-paper-ink.yml
 # URL: https://github.com/sharkdp/vivid
 # -----------------------------------------------------------------------------
 colors:
@@ -20,7 +20,8 @@ colors:
   light_cyan: '96ada7'
 
   black: '0f0f15'
-  gray: '54546D'
+  gray: '1a1a22'
+  darkgray: '181820'
   darkergray: '16161D'
 
 core:
@@ -124,4 +125,4 @@ executable:
   font-style: bold
 
 unimportant:
-  foreground: gray
+  foreground: darkgray

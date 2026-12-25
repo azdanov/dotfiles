@@ -18,9 +18,9 @@ function theme --on-variable fish_terminal_color_theme
             set bat gruvbox-light
             set cursor Breeze_Light
             set fzf_opts " \
---color=bg:-1,bg+:#d8d8d2,fg:-1,fg+:#73787d,hl:#9e7e98,hl+:#c27672 \
---color=header:#b28d77,info:#809ba7,pointer:#516e7d \
---color=marker:#516e7d,prompt:#c27672,spinner:#7e8faf"
+--color=bg:-1,bg+:#d8d8d2,fg:-1,fg+:#616569,hl:#947992,hl+:#a36360 \
+--color=header:#a1805e,info:#6c828c,pointer:#445c69 \
+--color=marker:#445c69,prompt:#a36360,spinner:#6a7893"
         case dark
             set theme kanagawa-paper-ink
             set btop_old "adwaita.theme"
@@ -32,7 +32,7 @@ function theme --on-variable fish_terminal_color_theme
             set fzf_opts " \
 --color=bg:-1,bg+:#2A2A37,fg:-1,fg+:#DCD7BA,hl:#938AA9,hl+:#c4746e \
 --color=header:#b6927b,info:#658594,pointer:#7AA89F \
---color=marker:#7AA89F,prompt:#c4746e,spinner:#8ea49e"
+--color=marker:#7AA89F,prompt:#c4746e,spinner:#c4b28a"
         case '*'
             return
     end

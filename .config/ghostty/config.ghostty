@@ -2,3 +2,5 @@
 # Keep Ghostty's client-side frame disabled so it does not draw square corners
 # outside that border.
 window-decoration = true
+
+theme = light:kanagawa-paper-canvas,dark:kanagawa-paper-ink
